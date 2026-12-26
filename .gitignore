@@ -1,0 +1,16 @@
+.venv/
+.cache/
+.tmp/
+__pycache__/
+/garmin-export/
+/training-data/
+/跑步训练档案.md
+/training-plan.json
+/dist/
+.env
+.env.*
+*.fit
+*.tcx
+*.gpx
+*.sqlite3*
+*.db

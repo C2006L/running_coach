@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>跑步训练档案</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="app.css">
+  <script src="data.js" defer></script>
+  <script src="plan-preview.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a href="index.html" class="brand"><span class="track-mark" aria-hidden="true"><i></i><i></i><i></i></span>跑步训练档案</a>
+      <div class="sync-controls">
+        <span id="syncState" class="sync-state" role="status">正在读取</span>
+        <button id="refreshButton" class="button" type="button">刷新页面</button>
+      </div>
+    </div>
+  </header>
+  <main class="frame">
+    <p id="pageError" class="notice" role="alert" hidden></p>
+    <div class="coach-grid">
+      <section class="coach-feature" aria-labelledby="nextWorkoutHeading">
+        <div class="week-intro"><h1 id="nextWorkoutHeading">下一堂已确认训练</h1><span id="nextWorkoutDate" hidden></span></div>
+        <div id="nextWorkout"></div>
+      </section>
+      <section class="panel coach-calendar" aria-labelledby="coachCalendarHeading">
+        <div class="section-heading"><h2 id="coachCalendarHeading">未来 7 天课表</h2><a href="#trainingPlan" class="link-button">查看完整计划</a></div>
+        <p id="coachCalendarRange" class="muted coach-calendar-range"></p>
+        <ol id="coachCalendar" class="plan-days"></ol>
+      </section>
+    </div>
+    <section id="trainingPlan" class="panel full-plan" aria-labelledby="trainingPlanHeading">
+      <div class="section-heading full-plan-heading">
+        <div><h2 id="trainingPlanHeading">训练计划</h2><p id="planSubtitle" class="muted"></p></div>
+        <div id="planControls" class="plan-controls" hidden>
+          <label><span class="sr-only">查看课表周期</span><select id="planWeek"></select></label>
+          <button id="planImageButton" class="button" type="button" title="预览与下载所选课表的 PNG">生成课表图片</button>
+        </div>
+      </div>
+      <div id="planRows"></div>
+      <p id="planImageStatus" class="muted" role="status"></p>
+    </section>
+    <section id="lastPlanOutcome" class="panel plan-outcome" aria-labelledby="lastPlanOutcomeHeading" hidden>
+      <div class="section-heading"><h2 id="lastPlanOutcomeHeading">最近一次计划对照</h2></div>
+      <div id="lastPlanOutcomeBody"></div>
+    </section>
+    <div class="feature-grid">
+      <section class="week-feature" aria-labelledby="weekHeading">
+        <div class="week-intro"><h2 id="weekHeading">本周实跑</h2><span id="weekRange"></span></div>
+        <div class="hero-number"><span id="weekDistance">—</span><span class="unit">km</span></div>
+        <dl class="hero-metrics">
+          <div><dt>活动</dt><dd id="weekRuns">—</dd></div>
+          <div><dt>时长</dt><dd id="weekDuration">—</dd></div>
+          <div><dt>累计爬升</dt><dd id="weekElevation">—</dd></div>
+        </dl>
+      </section>
+      <section class="panel schedule" aria-labelledby="raceHeading">
+        <div class="section-heading"><h2 id="raceHeading">目标赛程</h2><span id="nextRace" class="muted"></span></div>
+        <ol id="races" class="races"></ol>
+      </section>
+    </div>
+    <div class="training-grid">
+      <section class="panel trend" aria-labelledby="trendHeading">
+        <div class="section-heading"><div><h2 id="trendHeading">周跑量</h2><p class="muted">近 8 周 · 公里 · 周一开始</p></div><button id="weekReset" class="link-button" hidden>清除周筛选</button></div>
+        <div id="weeks" class="weeks" aria-label="按周筛选活动"></div>
+      </section>
+      <section class="panel focus" aria-labelledby="focusHeading">
+        <div class="section-heading"><h2 id="focusHeading">训练摘要</h2></div>
+        <div id="focus"></div>
+      </section>
+    </div>
+    <section id="sessionReviews" class="panel reviews" aria-labelledby="sessionReviewHeading" hidden>
+      <div class="section-heading">
+        <div><h2 id="sessionReviewHeading">单次训练评价</h2><p id="sessionReviewScope" class="muted"></p></div>
+        <label id="sessionSelectLabel"><span class="sr-only">选择训练</span><select id="sessionReviewSelect"></select></label>
+      </div>
+      <div id="sessionReviewBody"></div>
+    </section>
+    <section id="trainingGuidance" class="panel reviews" aria-labelledby="guidanceHeading" hidden>
+      <div class="section-heading">
+        <div><h2 id="guidanceHeading">后续训练安排</h2><p id="guidanceDateLabel" class="muted"></p></div>
+        <label><span class="sr-only">选择安排日期</span><select id="guidanceSelect"></select></label>
+      </div>
+      <div id="guidanceBody"></div>
+    </section>
+    <section id="reviews" class="panel reviews" aria-labelledby="reviewHeading" hidden>
+      <div class="section-heading">
+        <div><h2 id="reviewHeading">AI 训练复盘</h2><p id="reviewPeriod" class="muted"></p></div>
+        <label><span class="sr-only">选择复盘日期</span><select id="reviewDate"></select></label>
+      </div>
+      <div id="reviewBody"></div>
+    </section>
+    <section id="activities" class="panel activities" aria-labelledby="activityHeading">
+      <div class="section-heading activity-heading">
+        <div><h2 id="activityHeading">训练记录</h2><p id="coverage" class="muted"></p></div>
+        <div class="filters">
+          <label><span class="sr-only">活动范围</span><select id="range"><option value="30">近 30 天</option><option value="14">近 14 天</option><option value="all">全部活动</option></select></label>
+          <label><span class="sr-only">按日期或名称搜索</span><input id="search" type="search" placeholder="搜索日期或名称"></label>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">活动</th><th scope="col">距离</th><th scope="col">配速</th><th scope="col">用时</th><th scope="col">平均心率</th><th scope="col">原始数据</th></tr></thead>
+          <tbody id="runRows"></tbody>
+        </table>
+      </div>
+      <div class="table-footer"><span id="activityCount" class="muted"></span><button id="showMore" class="link-button" hidden>查看更多</button></div>
+    </section>
+    <footer>数据来源 Garmin Connect · 日期为活动当地日期 · 文件保存在本机</footer>
+  </main>
+  <dialog id="runDialog" aria-labelledby="runTitle">
+    <div class="detail-top">
+      <div><p id="runDate" class="muted"></p><h2 id="runTitle">活动详情</h2></div>
+      <form method="dialog"><button class="close-button" aria-label="关闭详情">×</button></form>
+    </div>
+    <div id="runDetail" class="detail-body"></div>
+  </dialog>
+  <dialog id="planImageDialog" class="plan-image-dialog" aria-labelledby="planImageTitle">
+    <div class="detail-top">
+      <div><h2 id="planImageTitle">课表图片</h2><p id="planImageRange" class="muted"></p></div>
+      <div class="plan-image-actions">
+        <a id="planImageDownload" class="button">下载 PNG</a>
+        <form method="dialog"><button class="close-button" aria-label="关闭课表图片">×</button></form>
+      </div>
+    </div>
+    <div class="plan-image-preview"><img id="planImage" alt="所选训练计划的图片，包含逐日安排和确认状态"></div>
+  </dialog>
+</body>
+</html>

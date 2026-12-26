@@ -1,0 +1,16 @@
+[
+  {"id":"rest","name":"休息","content":"赛前或赛后可安排无跑步日。"},
+  {"id":"easy","name":"E 跑 / 短恢复跑","content":"轻松交谈强度。按恢复选择时长。","workout_dsl":"WORKOUT/2\nTITLE:E 跑 / 短恢复跑\nGOAL:有氧积累与恢复\nMS:35min@E"},
+  {"id":"easy_strides","name":"轻松跑后加 ST","content":"ST 为项目扩展的短距离加速，熟悉动作且状态良好时使用。","workout_dsl":"WORKOUT/2\nTITLE:轻松跑后加 ST\nGOAL:练习轻快放松的跑姿\nWU:25min@E\nMS:3x(15s@ST+60s@jog)+15s@ST\nCD:5min@E"},
+  {"id":"marathon_touch","name":"短暂接触马拉松配速","content":"状态恢复后可用作专项期或减量期的短激活。","workout_dsl":"WORKOUT/2\nTITLE:短暂接触马拉松配速\nGOAL:短暂接触主赛节奏\nWU:3km@E\nMS:2x(1km@M+2min@jog)+1km@M\nCD:2km@E"},
+  {"id":"marathon_steady","name":"M 跑 / 马拉松专项","content":"在充分恢复的专项周练习配速与补给，按周跑量和恢复空间定量。","workout_dsl":"WORKOUT/2\nTITLE:M 跑 / 马拉松专项\nGOAL:马拉松节奏与补给适应\nWU:3km@E\nMS:10km@M\nCD:2km@E"},
+  {"id":"threshold_20min","name":"T 跑 20 分钟连续","content":"适合少量阈值刺激，按连续跑体感和最近实跑控制。","workout_dsl":"WORKOUT/2\nTITLE:T 跑 20 分钟连续\nGOAL:练习持续阈值输出\nWU:15min@E\nMS:20min@T\nCD:10min@E"},
+  {"id":"threshold_cruise","name":"T 跑 / 短组巡航间歇","content":"组数可按阶段调整，工作时间和距离单独计入 T 容量。","workout_dsl":"WORKOUT/2\nTITLE:T 跑 / 短组巡航间歇\nGOAL:以短工作段积累阈值容量\nWU:15min@E\nMS:3x(5min@T+1min@jog)+5min@T\nCD:10min@E"},
+  {"id":"threshold_6x8","name":"T 跑 6×8 分钟","content":"完整阈值课，需核对赛程和近期容量。","workout_dsl":"WORKOUT/2\nTITLE:T 跑 6×8 分钟\nGOAL:积累可持续的阈值工作时间\nWU:15min@E\nMS:5x(8min@T+90s@jog)+8min@T\nCD:10min@E"},
+  {"id":"interval_3min","name":"I 跑 / 3 分钟间歇","content":"按近期可承受的有效 I 距离调整组数。","workout_dsl":"WORKOUT/2\nTITLE:I 跑 / 3 分钟间歇\nGOAL:刺激最大摄氧量相关能力\nWU:15min@E\nMS:4x(3min@I+2min@jog)+3min@I\nCD:10min@E"},
+  {"id":"interval_10x3","name":"I 跑 10×3 分钟","content":"完整 I 课，需核对近期周跑量与 I 工作距离。","workout_dsl":"WORKOUT/2\nTITLE:I 跑 10×3 分钟\nGOAL:积累最大摄氧量强度的工作时间\nWU:15min@E\nMS:9x(3min@I+2min@jog)+3min@I\nCD:10min@E"},
+  {"id":"repetition_short","name":"R 跑 / 短距离重复","content":"组间充分恢复，按动作质量和周容量控制组数。","workout_dsl":"WORKOUT/2\nTITLE:R 跑 / 短距离重复\nGOAL:练习速度和跑步经济性\nWU:15min@E\nMS:7x(200m@R+200m@jog)+200m@R\nCD:10min@E"},
+  {"id":"mixed_mt","name":"M + T 混合课","content":"分别计入 M 与 T 工作量，再看连续段长度和恢复间隔。","workout_dsl":"WORKOUT/2\nTITLE:M + T 混合课\nGOAL:在马拉松节奏中加入阈值刺激\nWU:3km@E\nMS:5km@M+3min@jog+10min@T\nCD:2km@E"},
+  {"id":"mixed_mti","name":"M + T + I 递增混合课","content":"各段只用相应单项容量的一部分，给下一堂关键课留出恢复。","workout_dsl":"WORKOUT/2\nTITLE:M + T + I 递增混合课\nGOAL:兼顾马拉松节奏、阈值与最大摄氧量刺激\nWU:5km@E\nMS:6km@M+3km@T+1km@I\nCD:3km@E"},
+  {"id":"lsd","name":"L 跑 / 长距离轻松跑","content":"L 是长距离 E 跑，按周跑量与恢复空间安排。","workout_dsl":"WORKOUT/2\nTITLE:L 跑 / 长距离轻松跑\nGOAL:积累持续有氧耐力\nMS:120min@E"}
+]
